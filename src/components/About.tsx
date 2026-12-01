@@ -7,31 +7,42 @@ import {
   useScroll,
   useSpring,
   useTransform,
+  type MotionValue,
 } from "framer-motion";
 import { profile, projects, skills, timeline } from "../data";
 import Reveal from "./Reveal";
 import SectionTitle from "./SectionTitle";
+
+/** Cada palabra se aclara conforme avanzas en la lectura. */
+function Word({ word, i, n, progress }: { word: string; i: number; n: number; progress: MotionValue<number> }) {
+  const start = i / n;
+  const opacity = useTransform(progress, [start, start + 1.5 / n], [0.18, 1]);
+  return (
+    <motion.span style={{ opacity }} className="mr-[0.26em] inline-block">
+      {word}
+    </motion.span>
+  );
+}
 
 function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const v = useMotionValue(0);
   const text = useTransform(v, (n) => `${Math.round(n)}${suffix}`);
-
   useEffect(() => {
-    if (inView) animate(v, to, { duration: 1.6, ease: "easeOut" });
+    if (inView) animate(v, to, { duration: 2, ease: [0.22, 1, 0.36, 1] });
   }, [inView, to, v]);
-
   return <motion.span ref={ref}>{text}</motion.span>;
 }
 
 export default function About() {
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const { scrollYProgress } = useScroll({ target: textRef, offset: ["start 80%", "end 50%"] });
+  const words = profile.about.split(" ");
+
   const lineRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: lineRef,
-    offset: ["start 80%", "end 60%"],
-  });
-  const lineScale = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
+  const { scrollYProgress: lp } = useScroll({ target: lineRef, offset: ["start 75%", "end 55%"] });
+  const lineScale = useSpring(lp, { stiffness: 100, damping: 26 });
 
   const stats = [
     { label: "Proyectos", value: projects.length, suffix: "" },
@@ -40,62 +51,70 @@ export default function About() {
   ];
 
   return (
-    <section id="sobre-mi" className="relative mx-auto max-w-6xl px-6 py-28">
-      <SectionTitle eyebrow="Quién soy" title="Sobre mí" text={profile.about} />
+    <section id="sobre-mi" className="mx-auto max-w-6xl px-6 py-28 md:px-10 md:py-40">
+      <SectionTitle index="03" eyebrow="Perfil" title="Sobre" italic="mí" />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <p
+        ref={textRef}
+        className="max-w-4xl font-display text-[clamp(1.8rem,3.8vw,3.2rem)] font-light leading-[1.2] tracking-tight"
+      >
+        {words.map((w, i) => (
+          <Word key={i} word={w} i={i} n={words.length} progress={scrollYProgress} />
+        ))}
+      </p>
+
+      {/* cifras */}
+      <div className="mt-20 grid border-y border-hair sm:grid-cols-3">
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.1}>
-            <div className="rounded-2xl border border-line bg-panel p-6">
-              <div className="font-display text-5xl text-gradient">
+            <div className={`px-2 py-10 sm:px-8 ${i > 0 ? "sm:border-l sm:border-hair" : "sm:pl-0"}`}>
+              <div className="font-display text-7xl font-light leading-none text-bone md:text-8xl">
                 <Counter to={s.value} suffix={s.suffix} />
               </div>
-              <div className="mt-1 text-sm text-white/50">{s.label}</div>
+              <p className="label mt-4 text-mute">{s.label}</p>
             </div>
           </Reveal>
         ))}
       </div>
 
-      <div className="mt-20 grid gap-14 lg:grid-cols-2">
-        {/* Línea de tiempo que se dibuja al hacer scroll */}
-        <div ref={lineRef} className="relative pl-8">
-          <div className="absolute bottom-0 left-[7px] top-1 w-px bg-line" />
-          <motion.div
-            className="absolute bottom-0 left-[7px] top-1 w-px origin-top bg-gradient-to-b from-accent to-violet-400"
-            style={{ scaleY: lineScale }}
-          />
-          {timeline.map((t, i) => (
-            <Reveal key={i} delay={i * 0.1} className="relative pb-10 last:pb-0">
-              <span className="absolute -left-8 top-1.5 h-[15px] w-[15px] rounded-full border-2 border-accent bg-ink" />
-              <p className="text-xs font-semibold uppercase tracking-widest text-accent">{t.year}</p>
-              <h3 className="mt-1 text-lg font-semibold">{t.title}</h3>
-              <p className="text-sm text-white/40">{t.place}</p>
-              <p className="mt-2 text-sm leading-relaxed text-white/55">{t.text}</p>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Habilidades */}
-        <Reveal>
-          <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-white/40">
-            Herramientas
-          </h3>
-          <div className="flex flex-wrap gap-2.5">
-            {skills.map((s, i) => (
-              <motion.span
-                key={s}
-                whileHover={{ y: -4, scale: 1.05 }}
-                animate={{ y: [0, -4, 0] }}
-                transition={{
-                  y: { duration: 3 + (i % 4) * 0.6, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 },
-                }}
-                className="cursor-default rounded-full border border-line bg-panel px-4 py-2 text-sm text-white/75 hover:border-accent/60 hover:text-white"
-              >
-                {s}
-              </motion.span>
+      <div className="mt-24 grid gap-20 lg:grid-cols-[1.25fr_1fr]">
+        {/* trayectoria con línea que se dibuja */}
+        <div>
+          <p className="label mb-10 text-gold">Trayectoria</p>
+          <div ref={lineRef} className="relative pl-10">
+            <div className="absolute bottom-1 left-[5px] top-2 w-px bg-hair" />
+            <motion.div
+              className="absolute bottom-1 left-[5px] top-2 w-px origin-top bg-gold"
+              style={{ scaleY: lineScale }}
+            />
+            {timeline.map((t, i) => (
+              <Reveal key={i} delay={i * 0.08} className="relative pb-12 last:pb-0">
+                <span className="absolute -left-10 top-2 h-[11px] w-[11px] rounded-full border border-gold bg-night" />
+                <p className="label text-gold">{t.year}</p>
+                <h3 className="mt-2 font-display text-3xl font-light leading-tight">{t.title}</h3>
+                <p className="mt-1 text-[13px] text-mute">{t.place}</p>
+                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-bone/70">{t.text}</p>
+              </Reveal>
             ))}
           </div>
-        </Reveal>
+        </div>
+
+        {/* herramientas */}
+        <div>
+          <p className="label mb-10 text-gold">Herramientas</p>
+          <ul className="border-t border-hair">
+            {skills.map((s, i) => (
+              <Reveal key={s} delay={i * 0.04}>
+                <li className="group flex items-center justify-between border-b border-hair py-4 transition-colors duration-500 hover:text-gold-soft">
+                  <span className="font-display text-2xl font-light transition-transform duration-500 group-hover:translate-x-2">
+                    {s}
+                  </span>
+                  <span className="label text-mute/60">{String(i + 1).padStart(2, "0")}</span>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
