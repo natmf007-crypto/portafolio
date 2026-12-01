@@ -1,18 +1,33 @@
 # Portafolio
 
-Sitio personal con proyectos y certificados, hecho con [Jekyll](https://jekyllrb.com) y el tema [Just the Docs](https://just-the-docs.com), publicado en GitHub Pages.
+Sitio personal animado con proyectos y certificados. Hecho con **React, TypeScript, Tailwind CSS y Framer Motion**, y publicado en GitHub Pages.
+
+Los componentes (tarjetas con luz que sigue al cursor, navegación con indicador animado, carrusel infinito, contadores, botones magnéticos) están escritos en el estilo de [21st.dev](https://21st.dev).
 
 ## Dónde editar
 
 | Qué | Dónde |
 |---|---|
-| Título, descripción, menú superior | `_config.yml` |
-| Páginas | `index.md`, `proyectos.md`, `certificados.md`, `sobre-mi.md`, `contacto.md` |
-| Colores y estilos | `assets/css/custom.css` (variables en `:root`) |
-| Pie de página | `_includes/footer_custom.html` |
-| Imágenes de proyectos | `assets/img/proyectos/` |
-| Certificados (PDF o imagen) | `assets/certificados/` |
+| Tu nombre, textos, proyectos, certificados, habilidades | `src/data.ts` |
+| Colores y fuentes | `tailwind.config.js` y `src/index.css` |
+| Secciones | `src/components/` |
+| Certificados en PDF o imagen | `public/certificados/` |
+| Imágenes de proyectos | `public/proyectos/` |
 
-El orden del menú lateral lo define `nav_order` al inicio de cada página.
+Para enlazar un archivo de `public/`, usa la ruta con la base, por ejemplo `/portafolio/certificados/curso.pdf`.
 
-Basado en la plantilla [portafolio-just-the-docs](https://github.com/HuberGiron/portafolio-just-the-docs) de Huber Giron.
+## Correrlo en tu computadora
+
+Necesitas [Node.js](https://nodejs.org) 20 o superior.
+
+```bash
+npm install
+npm run dev
+```
+
+## Publicarlo
+
+1. En GitHub ve a **Settings → Pages** y en **Source** elige **GitHub Actions**.
+2. Cada push a `main` compila y publica el sitio con `.github/workflows/deploy.yml`.
+
+Queda en `https://natmf007-crypto.github.io/portafolio/`. Si cambias el nombre del repo, actualiza `base` en `vite.config.ts`.
