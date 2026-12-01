@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "../data";
 import Collage from "./Collage";
 import DocViewer from "./DocViewer";
+import FullCode from "./FullCode";
 import Letters from "./Letters";
 import Orbs from "./Orbs";
 import Problems from "./Problems";
@@ -34,7 +35,7 @@ function LinkBtn({ href, children, primary = false }: { href: string; children: 
 function Featured({ p }: { p: Project }) {
   return (
     <div className="relative mb-24 md:mb-32">
-      <Orbs colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
+      <Orbs className="!-inset-x-[6vw] !-inset-y-48" colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
       <div className="relative">
         <div className="grid gap-10 md:grid-cols-[1.15fr_1fr] md:items-end">
           <div>
@@ -160,9 +161,24 @@ function Row({ p, i, accent }: { p: Project; i: number; accent: string }) {
                     </a>
                   )}
                 </div>
+                {p.features && (
+                  <ul className="mt-10 grid gap-x-10 gap-y-3 md:grid-cols-2">
+                    {p.features.map((f) => (
+                      <li key={f} className="flex gap-3 text-[14.5px] leading-relaxed text-bone/75">
+                        <span className="mt-[9px] h-px w-4 shrink-0 bg-gold" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {p.problems && (
                   <div className="mt-12">
-                    <Problems problems={p.problems} />
+                    <Problems problems={p.problems} label={p.problemsLabel} />
+                  </div>
+                )}
+                {p.source && (
+                  <div className="mt-10">
+                    <FullCode source={p.source} />
                   </div>
                 )}
               </div>

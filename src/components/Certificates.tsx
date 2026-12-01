@@ -100,11 +100,6 @@ export default function Certificates() {
           ))}
         </div>
 
-        <Reveal className="mt-20">
-          <div className="flex items-center justify-center border border-dashed border-hair px-6 py-10 text-center">
-            <p className="label text-mute">El siguiente certificado está en camino ✦</p>
-          </div>
-        </Reveal>
       </div>
 
       <Lightbox items={items} index={open} onClose={() => setOpen(null)} onChange={setOpen} />
