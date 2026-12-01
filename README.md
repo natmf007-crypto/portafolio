@@ -2,7 +2,7 @@
 
 Sitio personal animado con proyectos y certificados. Hecho con **React, TypeScript, Tailwind CSS y Framer Motion**, y publicado en GitHub Pages.
 
-Diseño editorial oscuro: tipografía serif (Cormorant Garamond), acento dorado champagne, líneas finas y animaciones lentas con Framer Motion.
+Diseño oscuro de casa de lujo: tipografía geométrica Jost en mayúsculas espaciadas, acentos dorado, rubí, esmeralda y zafiro, y muchas animaciones con Framer Motion (letras que se revelan, cintas que reaccionan al scroll, collage con parallax, visor de imágenes y de PDF).
 
 ## Dónde editar
 
@@ -11,10 +11,10 @@ Diseño editorial oscuro: tipografía serif (Cormorant Garamond), acento dorado 
 | Tu nombre, textos, proyectos, certificados, habilidades | `src/data.ts` |
 | Colores y fuentes | `tailwind.config.js` (paleta `night`, `bone`, `gold`…) y `src/index.css` |
 | Secciones | `src/components/` |
-| Certificados en PDF o imagen | `public/certificados/` |
-| Imágenes de proyectos | `public/proyectos/` |
+| Imágenes de certificados | `public/certificados/` (se enlazan desde `src/data.ts`) |
+| Capturas y PDF de proyectos | `public/proyectos/` (se enlazan desde `src/data.ts`) |
 
-Para enlazar un archivo de `public/`, usa la ruta con la base, por ejemplo `/portafolio/certificados/curso.pdf`.
+En `src/data.ts` las rutas de `public/` van sin barra inicial, por ejemplo `certificados/curso.jpg`.
 
 ## Correrlo en tu computadora
 

@@ -20,6 +20,10 @@ export type Project = {
   tags: string[];
   link?: string;
   code?: string;
+  /** Capturas del proyecto (rutas dentro de /public). Si hay, se muestran como collage. */
+  images?: string[];
+  /** Documento PDF del proyecto (ruta dentro de /public). */
+  doc?: { title: string; file: string; pages: number; note: string };
 };
 
 export const projects: Project[] = [
@@ -30,6 +34,19 @@ export const projects: Project[] = [
     tags: ["React", "TypeScript", "Lógica"],
     link: "https://jorgevlpg.github.io/proyecto-logica/",
     code: "https://github.com/jorgevlpg/proyecto-logica",
+    images: [
+      "proyectos/aromatica-1.jpg",
+      "proyectos/aromatica-2.jpg",
+      "proyectos/aromatica-3.jpg",
+      "proyectos/aromatica-4.jpg",
+      "proyectos/aromatica-5.jpg",
+    ],
+    doc: {
+      title: "Aromatica · Documento técnico",
+      file: "proyectos/aromatica.pdf",
+      pages: 48,
+      note: "Redactado en LaTeX (Overleaf)",
+    },
   },
   {
     title: "Pensamiento",
@@ -50,7 +67,8 @@ export type Certificate = {
   title: string;
   issuer: string;
   date: string;
-  link?: string; // PDF en /public/certificados o enlace de verificación
+  link?: string; // enlace de verificación
+  image?: string; // imagen del certificado dentro de /public
 };
 
 export const certificates: Certificate[] = [
@@ -59,6 +77,7 @@ export const certificates: Certificate[] = [
     issuer: "Akamai Technologies · Coursera",
     date: "Nov 2026",
     link: "https://coursera.org/verify/D056NNBH1JAI",
+    image: "certificados/networking-fundamentals.jpg",
   },
 ];
 
