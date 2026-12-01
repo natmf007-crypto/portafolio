@@ -2,14 +2,14 @@
 
 Sitio personal animado con proyectos y certificados. Hecho con **React, TypeScript, Tailwind CSS y Framer Motion**, y publicado en GitHub Pages.
 
-Los componentes (tarjetas con luz que sigue al cursor, navegación con indicador animado, carrusel infinito, contadores, botones magnéticos) están escritos en el estilo de [21st.dev](https://21st.dev).
+Diseño editorial oscuro: tipografía serif (Cormorant Garamond), acento dorado champagne, líneas finas y animaciones lentas con Framer Motion.
 
 ## Dónde editar
 
 | Qué | Dónde |
 |---|---|
 | Tu nombre, textos, proyectos, certificados, habilidades | `src/data.ts` |
-| Colores y fuentes | `tailwind.config.js` y `src/index.css` |
+| Colores y fuentes | `tailwind.config.js` (paleta `night`, `bone`, `gold`…) y `src/index.css` |
 | Secciones | `src/components/` |
 | Certificados en PDF o imagen | `public/certificados/` |
 | Imágenes de proyectos | `public/proyectos/` |

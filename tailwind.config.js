@@ -4,33 +4,28 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        display: ["Cormorant Garamond", "Georgia", "serif"],
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["Instrument Serif", "ui-serif", "Georgia", "serif"],
       },
       colors: {
-        ink: "#07090b",
-        panel: "#0e1215",
-        line: "rgba(255,255,255,0.08)",
-        accent: "#2dd4bf",
+        night: "#0b0b0c",
+        surface: "#111113",
+        bone: "#ece8e1",
+        mute: "#8d8a84",
+        gold: "#c8a96a",
+        "gold-soft": "#e2c78f",
+        hair: "rgba(236,232,225,0.1)",
       },
       keyframes: {
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
-        },
-        float: {
-          "0%,100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-12px)" },
-        },
-        shimmer: {
-          from: { backgroundPosition: "200% 0" },
-          to: { backgroundPosition: "-200% 0" },
+        scrollline: {
+          "0%": { transform: "scaleY(0)", transformOrigin: "top" },
+          "50%": { transform: "scaleY(1)", transformOrigin: "top" },
+          "50.01%": { transform: "scaleY(1)", transformOrigin: "bottom" },
+          "100%": { transform: "scaleY(0)", transformOrigin: "bottom" },
         },
       },
       animation: {
-        marquee: "marquee 40s linear infinite",
-        float: "float 6s ease-in-out infinite",
-        shimmer: "shimmer 4s linear infinite",
+        scrollline: "scrollline 2.4s cubic-bezier(0.65,0,0.35,1) infinite",
       },
     },
   },
