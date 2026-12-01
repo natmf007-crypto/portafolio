@@ -10,6 +10,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { profile, projects, skills, timeline } from "../data";
+import { asset } from "../lib";
 import Orbs from "./Orbs";
 import Reveal from "./Reveal";
 import SectionTitle from "./SectionTitle";
@@ -36,6 +37,51 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   return <motion.span ref={ref}>{text}</motion.span>;
 }
 
+/** Retrato con marco desfasado, revelado desde abajo y un parallax muy suave. */
+function Portrait() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [18, -18]);
+
+  return (
+    <motion.figure
+      ref={ref}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-80px" }}
+      variants={{ hidden: { opacity: 0, y: 40 }, show: { opacity: 1, y: 0 } }}
+      transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+      className="relative mx-auto w-full max-w-[340px] md:mx-0"
+    >
+      <div className="relative">
+        {/* marco dorado desfasado, solo alrededor de la foto */}
+        <motion.span
+          aria-hidden
+          variants={{ hidden: { opacity: 0, x: 0, y: 0 }, show: { opacity: 1, x: 14, y: 14 } }}
+          transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 border border-gold/50"
+        />
+        <motion.div
+          variants={{ hidden: { clipPath: "inset(100% 0 0 0)" }, show: { clipPath: "inset(0% 0 0 0)" } }}
+          transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+          className="relative overflow-hidden bg-white"
+        >
+          <motion.img
+            src={asset("foto.jpg")}
+            alt={`Retrato de ${profile.name}`}
+            width={825}
+            height={1100}
+            loading="lazy"
+            style={{ y }}
+            className="block w-full scale-110"
+          />
+        </motion.div>
+      </div>
+      <figcaption className="label mt-9 text-mute">{profile.name}</figcaption>
+    </motion.figure>
+  );
+}
+
 const skillColors = ["#c9a96a"];
 
 export default function About() {
@@ -59,15 +105,18 @@ export default function About() {
       <div className="relative mx-auto max-w-6xl px-6 py-28 md:px-10 md:py-40">
         <SectionTitle index="03" eyebrow="Perfil" title="Sobre mí" colors={["#efeae2", "#e6cd96"]} />
 
-        <p
-          ref={textRef}
-          className="wordmark max-w-4xl text-[clamp(1.5rem,3.2vw,2.7rem)] font-light normal-case leading-[1.3] tracking-[0.03em]"
-          style={{ textTransform: "none" }}
-        >
-          {words.map((w, i) => (
-            <Word key={i} word={w} i={i} n={words.length} progress={scrollYProgress} />
-          ))}
-        </p>
+        <div className="grid items-start gap-14 md:grid-cols-[minmax(0,340px)_1fr] md:gap-16">
+          <Portrait />
+          <p
+            ref={textRef}
+            className="wordmark max-w-3xl text-[clamp(1.5rem,3vw,2.5rem)] font-light normal-case leading-[1.3] tracking-[0.03em] md:pt-4"
+            style={{ textTransform: "none" }}
+          >
+            {words.map((w, i) => (
+              <Word key={i} word={w} i={i} n={words.length} progress={scrollYProgress} />
+            ))}
+          </p>
+        </div>
 
         <div className="mt-20 grid border-y border-hair sm:grid-cols-3">
           {stats.map((s, i) => (
