@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { profile } from "../data";
 import Letters from "./Letters";
 import Orbs from "./Orbs";
-import VelocityMarquee from "./VelocityMarquee";
 
 /** Se acerca ligeramente al cursor. */
 function Magnetic({ children }: { children: ReactNode }) {
@@ -41,11 +40,11 @@ export default function Contact() {
         <div className="mb-8 flex items-center gap-4">
           <span className="label text-gold-soft">04</span>
           <span className="h-px w-20 bg-gradient-to-r from-gold to-transparent" />
-          <span className="label text-mute">Contacto</span>
+          <span className="label text-mute">Escríbeme</span>
         </div>
 
         <h2 className="wordmark text-[clamp(2.6rem,11vw,10rem)] font-light tracking-[0.05em]">
-          <Letters text="Hablemos" trigger="view" colors={["#efeae2", "#e6cd96", "#c9a96a"]} stagger={0.06} />
+          <Letters text="Contacto" trigger="view" colors={["#efeae2", "#e6cd96", "#c9a96a"]} stagger={0.06} />
         </h2>
 
         <p className="mt-8 max-w-md text-[15px] leading-relaxed text-mute">
@@ -91,13 +90,6 @@ export default function Contact() {
         </div>
       </div>
 
-      <div className="relative border-t border-hair bg-night/60 py-5 backdrop-blur-sm">
-        <VelocityMarquee
-          text={`${profile.name.toUpperCase()} ✦ GRACIAS POR PASAR ✦`}
-          base={3}
-          className="wordmark text-[clamp(1.6rem,3.6vw,3rem)] font-light tracking-[0.14em] text-bone/85"
-        />
-      </div>
     </section>
   );
 }

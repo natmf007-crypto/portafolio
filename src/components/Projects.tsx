@@ -88,83 +88,87 @@ function Featured({ p }: { p: Project }) {
   );
 }
 
-/** Fila editorial con acento de color propio. */
+/** Fila desplegable: al pulsar el título o la flecha se muestra todo el contenido del proyecto. */
 function Row({ p, i, accent }: { p: Project; i: number; accent: string }) {
   const [open, setOpen] = useState(false);
+  const panelId = `proyecto-${i}`;
   return (
     <Reveal delay={i * 0.08}>
-      <article
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        className="group relative border-b border-hair"
-      >
+      <article className="group relative border-b border-hair">
         <motion.span
           aria-hidden
           initial={false}
           animate={{ opacity: open ? 1 : 0, scaleX: open ? 1 : 0.3 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-y-0 -inset-x-6 origin-left md:-inset-x-10"
+          className="pointer-events-none absolute inset-y-0 -inset-x-6 origin-left md:-inset-x-10"
           style={{ background: `linear-gradient(90deg, ${accent}22, transparent 70%)` }}
         />
-        <div className="relative grid grid-cols-[2.2rem_1fr] gap-x-4 py-9 md:grid-cols-[5rem_1fr_auto] md:gap-x-8 md:py-12">
-          <span className="label pt-3 md:pt-5" style={{ color: accent }}>
+
+        <button
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          aria-controls={panelId}
+          className="relative grid w-full grid-cols-[2.2rem_1fr_auto] items-center gap-x-4 py-9 text-left md:grid-cols-[5rem_1fr_auto] md:gap-x-8 md:py-12"
+        >
+          <span className="label" style={{ color: accent }}>
             {String(i + 2).padStart(2, "0")}
           </span>
-          <div>
-            <h3 className="wordmark text-[clamp(1.8rem,5.2vw,4.2rem)] font-light tracking-[0.07em] transition-all duration-700 group-hover:translate-x-3">
+          <span className="block">
+            <span className="wordmark block text-[clamp(1.8rem,5.2vw,4.2rem)] font-light tracking-[0.07em] transition-all duration-700 group-hover:translate-x-3">
               {p.title}
-            </h3>
-            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+            </span>
+            <span className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
               {p.tags.map((t) => (
                 <span key={t} className="label !text-[0.62rem] text-mute">
                   {t}
                 </span>
               ))}
-            </p>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-bone/70 md:hidden">{p.description}</p>
-            <AnimatePresence initial={false}>
-              {open && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className="hidden overflow-hidden md:block"
-                >
-                  <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-bone/70">{p.description}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-              {p.link && (
-                <a href={p.link} target="_blank" rel="noopener noreferrer" className="label inline-flex items-center gap-1.5" style={{ color: accent }}>
-                  Ver sitio <ArrowUpRight size={13} />
-                </a>
-              )}
-              {p.code && (
-                <a href={p.code} target="_blank" rel="noopener noreferrer" className="label inline-flex items-center gap-1.5 text-mute transition-colors hover:text-bone">
-                  Código <ArrowUpRight size={13} />
-                </a>
-              )}
-            </div>
-          </div>
+            </span>
+          </span>
           <motion.span
             aria-hidden
-            animate={{ rotate: open ? 45 : 0, borderColor: open ? accent : "rgba(239,234,226,0.12)" }}
-            transition={{ duration: 0.5 }}
-            className="hidden h-14 w-14 items-center justify-center rounded-full border md:flex"
+            animate={{ rotate: open ? 135 : 0, borderColor: open ? accent : "rgba(239,234,226,0.18)" }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="flex h-11 w-11 items-center justify-center rounded-full border transition-colors group-hover:border-gold md:h-14 md:w-14"
             style={{ color: accent }}
           >
             <ArrowUpRight size={22} strokeWidth={1.25} />
           </motion.span>
-        </div>
-        {p.problems && (
-          <div className="relative pb-12 md:pb-16 md:pl-[5rem]">
-            <Problems problems={p.problems} />
-          </div>
-        )}
+        </button>
+
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              id={panelId}
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="relative overflow-hidden"
+            >
+              <div className="pb-12 md:pb-16 md:pl-[5rem]">
+                <p className="max-w-xl text-[15px] leading-relaxed text-bone/75">{p.description}</p>
+                <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                  {p.link && (
+                    <a href={p.link} target="_blank" rel="noopener noreferrer" className="label inline-flex items-center gap-1.5" style={{ color: accent }}>
+                      Ver sitio <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                  {p.code && (
+                    <a href={p.code} target="_blank" rel="noopener noreferrer" className="label inline-flex items-center gap-1.5 text-mute transition-colors hover:text-bone">
+                      Código <ArrowUpRight size={13} />
+                    </a>
+                  )}
+                </div>
+                {p.problems && (
+                  <div className="mt-12">
+                    <Problems problems={p.problems} />
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </article>
     </Reveal>
   );
