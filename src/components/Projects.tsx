@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "../data";
 import Collage from "./Collage";
 import DocViewer from "./DocViewer";
@@ -128,12 +128,12 @@ function Row({ p, i, accent }: { p: Project; i: number; accent: string }) {
           </span>
           <motion.span
             aria-hidden
-            animate={{ rotate: open ? 135 : 0, borderColor: open ? accent : "rgba(239,234,226,0.18)" }}
+            animate={{ rotate: open ? 90 : 0, borderColor: open ? accent : "rgba(239,234,226,0.18)" }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="flex h-11 w-11 items-center justify-center rounded-full border transition-colors group-hover:border-gold md:h-14 md:w-14"
             style={{ color: accent }}
           >
-            <ArrowUpRight size={22} strokeWidth={1.25} />
+            <ArrowRight size={22} strokeWidth={1.25} />
           </motion.span>
         </button>
 
