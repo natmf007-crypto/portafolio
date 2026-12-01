@@ -42,7 +42,7 @@ export type Project = {
   /** Código fuente completo, descargable y visible en la página. */
   source?: { name: string; file: string; lines: number };
   /** Documento PDF del proyecto (ruta dentro de /public). */
-  doc?: { title: string; file: string; pages: number; note: string };
+  doc?: { title: string; file: string; pages: number; note: string; cover?: string };
 };
 
 export const projects: Project[] = [
@@ -65,6 +65,7 @@ export const projects: Project[] = [
       file: "proyectos/aromatica.pdf",
       pages: 14,
       note: "Redactado en LaTeX (Overleaf)",
+      cover: "Aromatica",
     },
   },
   {
@@ -165,6 +166,13 @@ def dfs(actual, restantes, resultado):
     description:
       "Programa en C para llevar las finanzas personales desde la terminal: registra ingresos y gastos, muestra a dónde se fue el dinero y calcula cuánto ahorrar para llegar a una meta. Proyecto de Fundamentos de Programación y Laboratorio.",
     tags: ["C", "Memoria dinámica", "Fundamentos de Programación"],
+    doc: {
+      title: "Ábaco de finanzas · Proyecto final",
+      file: "proyectos/abaco-finanzas.pdf",
+      pages: 21,
+      note: "Causa social y pseudocódigo",
+      cover: "Ábaco",
+    },
     features: [
       "Anota los ingresos del mes y lleva el saldo.",
       "Registra varios gastos, cada uno con nombre y monto.",
