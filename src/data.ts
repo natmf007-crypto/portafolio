@@ -3,14 +3,14 @@
 // ============================================================
 
 export const profile = {
-  name: "[Tu nombre]",
-  roles: ["Ingeniería", "Inteligencia Artificial", "Lógica y Matemáticas", "Desarrollo web"],
+  name: "Nathan Marcos Farca",
+  roles: ["Inteligencia Artificial", "Redes", "Lógica y Matemáticas", "Desarrollo web"],
   tagline:
     "Construyo proyectos que mezclan lógica, datos y diseño. Aquí reúno lo que he hecho y lo que he aprendido.",
   about:
-    "Soy estudiante de [tu carrera] en [tu universidad]. Aprendo construyendo: cada proyecto es una excusa para entender algo nuevo a fondo.",
+    "Soy estudiante de Ingeniería en Inteligencia Artificial en la Universidad Iberoamericana. Aprendo construyendo: cada proyecto es una excusa para entender algo nuevo a fondo.",
   github: "https://github.com/natmf007-crypto",
-  email: "", // ej. "tu@correo.com". Déjalo vacío para ocultar el botón de correo.
+  email: "natmf007@gmail.com", // Déjalo vacío para ocultar el botón de correo.
   linkedin: "", // ej. "https://www.linkedin.com/in/tu-perfil". Vacío = se oculta.
 };
 
@@ -54,14 +54,17 @@ export type Certificate = {
 };
 
 export const certificates: Certificate[] = [
-  { title: "Nombre del certificado", issuer: "Institución o plataforma", date: "Mes 2026" },
-  { title: "Nombre del certificado", issuer: "Institución o plataforma", date: "Mes 2026" },
-  { title: "Nombre del certificado", issuer: "Institución o plataforma", date: "Mes 2026" },
-  { title: "Nombre del certificado", issuer: "Institución o plataforma", date: "Mes 2026" },
+  {
+    title: "Networking Fundamentals",
+    issuer: "Akamai Technologies · Coursera",
+    date: "Nov 2026",
+    link: "https://coursera.org/verify/D056NNBH1JAI",
+  },
 ];
 
 export const timeline = [
-  { year: "Hoy", title: "[Carrera]", place: "[Universidad]", text: "Formación en ingeniería con enfoque en [tus áreas]." },
+  { year: "Hoy", title: "Ingeniería en Inteligencia Artificial", place: "Universidad Iberoamericana", text: "Formación en inteligencia artificial, lógica matemática y programación." },
+  { year: "Nov 2026", title: "Networking Fundamentals", place: "Akamai Technical Academy · Coursera", text: "Certificado en fundamentos de redes." },
   { year: "2026", title: "Primeros proyectos en equipo", place: "GitHub", text: "Aromatica y ejercicios de pensamiento de ingeniería." },
 ];
 
@@ -73,5 +76,5 @@ export const skills = [
   "HTML y CSS",
   "Lógica matemática",
   "Teoría de conjuntos",
-  "Markdown",
+  "Redes",
 ];
