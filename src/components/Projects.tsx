@@ -9,7 +9,7 @@ import Orbs from "./Orbs";
 import Reveal from "./Reveal";
 import SectionTitle from "./SectionTitle";
 
-const accents = ["#4f7cff", "#19b38a", "#c2285a"];
+const accents = ["#c9a96a"];
 
 function LinkBtn({ href, children, primary = false }: { href: string; children: string; primary?: boolean }) {
   return (
@@ -19,7 +19,7 @@ function LinkBtn({ href, children, primary = false }: { href: string; children: 
       rel="noopener noreferrer"
       className={`group inline-flex items-center gap-2 px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.28em] transition-all duration-500 ${
         primary
-          ? "bg-ruby text-white hover:bg-[#d93a6c]"
+          ? "bg-gold text-night hover:bg-gold-soft"
           : "border border-hair text-bone hover:border-gold hover:text-gold-soft"
       }`}
     >
@@ -33,13 +33,13 @@ function LinkBtn({ href, children, primary = false }: { href: string; children: 
 function Featured({ p }: { p: Project }) {
   return (
     <div className="relative mb-24 md:mb-32">
-      <Orbs colors={["rgba(194,40,90,0.22)", "rgba(201,169,106,0.14)", "rgba(79,124,255,0.14)"]} />
+      <Orbs colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
       <div className="relative">
         <div className="grid gap-10 md:grid-cols-[1.15fr_1fr] md:items-end">
           <div>
-            <p className="label mb-5 text-ruby">Proyecto destacado</p>
+            <p className="label mb-5 text-gold">Proyecto destacado</p>
             <h3 className="wordmark text-[clamp(2.6rem,9vw,7.4rem)] font-light tracking-[0.06em]">
-              <Letters text={p.title} trigger="view" colors={["#efeae2", "#e6cd96", "#c2285a"]} stagger={0.05} />
+              <Letters text={p.title} trigger="view" colors={["#efeae2", "#e6cd96", "#c9a96a"]} stagger={0.05} />
             </h3>
           </div>
           <Reveal delay={0.2}>
@@ -170,7 +170,7 @@ export default function Projects() {
 
   return (
     <section id="proyectos" className="mx-auto max-w-6xl px-6 py-28 md:px-10 md:py-40">
-      <SectionTitle index="01" eyebrow="Trabajo seleccionado" title="Proyectos" colors={["#efeae2", "#e6cd96", "#c2285a"]} />
+      <SectionTitle index="01" eyebrow="Trabajo seleccionado" title="Proyectos" colors={["#efeae2", "#e6cd96"]} />
       {featured && <Featured p={featured} />}
       <div className="border-t border-hair">
         {rest.map((p, i) => (

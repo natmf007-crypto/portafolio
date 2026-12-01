@@ -36,7 +36,7 @@ export default function Contact() {
 
   return (
     <section id="contacto" className="relative overflow-hidden border-t border-hair">
-      <Orbs colors={["rgba(201,169,106,0.20)", "rgba(194,40,90,0.18)", "rgba(79,124,255,0.14)"]} />
+      <Orbs colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
       <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-32 md:px-10 md:pb-32 md:pt-44">
         <div className="mb-8 flex items-center gap-4">
           <span className="label text-gold-soft">04</span>
@@ -45,7 +45,7 @@ export default function Contact() {
         </div>
 
         <h2 className="wordmark text-[clamp(2.6rem,11vw,10rem)] font-light tracking-[0.05em]">
-          <Letters text="Hablemos" trigger="view" colors={["#e6cd96", "#c2285a", "#4f7cff"]} stagger={0.06} />
+          <Letters text="Hablemos" trigger="view" colors={["#efeae2", "#e6cd96", "#c9a96a"]} stagger={0.06} />
         </h2>
 
         <p className="mt-8 max-w-md text-[15px] leading-relaxed text-mute">
@@ -69,7 +69,7 @@ export default function Contact() {
               <span className="absolute -bottom-3 left-0 h-px w-full bg-hair" />
               <span
                 className="absolute -bottom-3 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-700 group-hover:scale-x-100"
-                style={{ backgroundImage: "linear-gradient(90deg,#c9a96a,#c2285a,#4f7cff)" }}
+                style={{ backgroundImage: "linear-gradient(90deg,#c9a96a,#e6cd96)" }}
               />
             </a>
           </Magnetic>

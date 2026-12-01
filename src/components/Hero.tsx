@@ -41,8 +41,8 @@ function Seal() {
           <path id="seal-circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
           <linearGradient id="seal-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#e6cd96" />
-            <stop offset="50%" stopColor="#c2285a" />
-            <stop offset="100%" stopColor="#4f7cff" />
+            <stop offset="50%" stopColor="#c9a96a" />
+            <stop offset="100%" stopColor="#e6cd96" />
           </linearGradient>
         </defs>
         <text fontFamily="Jost, sans-serif" fontSize="13.5" fontWeight="500" fill="url(#seal-grad)">
@@ -104,7 +104,7 @@ export default function Hero() {
             <Letters text={first} delay={0.5} colors={["#efeae2", "#efeae2", "#e6cd96"]} />
           </span>
           <span className="mt-[0.12em] block font-medium">
-            <Letters text={last} delay={0.95} colors={["#e6cd96", "#c2285a", "#4f7cff", "#19b38a"]} />
+            <Letters text={last} delay={0.95} colors={["#e6cd96", "#c9a96a"]} />
           </span>
         </h1>
 
@@ -144,7 +144,7 @@ export default function Hero() {
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 border border-hair px-8 py-4 text-[11px] font-medium uppercase tracking-[0.3em] text-bone transition-all duration-500 hover:border-ruby hover:bg-ruby/15"
+            className="group inline-flex items-center gap-3 border border-hair px-8 py-4 text-[11px] font-medium uppercase tracking-[0.3em] text-bone transition-all duration-500 hover:border-gold hover:bg-gold/10"
           >
             GitHub
             <ArrowUpRight size={15} className="transition-transform duration-500 group-hover:rotate-45" />

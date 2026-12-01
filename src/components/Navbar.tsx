@@ -56,7 +56,7 @@ export default function Navbar() {
                   <motion.span
                     layoutId="nav-line"
                     className="absolute -bottom-px left-0 right-0 h-px"
-                    style={{ backgroundImage: "linear-gradient(90deg,#c9a96a,#c2285a)" }}
+                    style={{ backgroundImage: "linear-gradient(90deg,#c9a96a,#e6cd96)" }}
                     transition={{ type: "spring", stiffness: 300, damping: 32 }}
                   />
                 )}

@@ -6,7 +6,7 @@ type Props = {
 
 /** Manchas de color desenfocadas que flotan lentamente detrás de la sección. */
 export default function Orbs({
-  colors = ["rgba(194,40,90,0.28)", "rgba(79,124,255,0.22)", "rgba(25,179,138,0.18)"],
+  colors = ["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"],
   className = "",
 }: Props) {
   const base = "absolute rounded-full blur-[110px] will-change-transform";

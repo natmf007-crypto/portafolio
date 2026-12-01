@@ -24,7 +24,7 @@ export default function CursorGlow() {
       style={{
         x: sx,
         y: sy,
-        background: "radial-gradient(circle, rgba(201,169,106,0.13), rgba(194,40,90,0.07) 45%, transparent 70%)",
+        background: "radial-gradient(circle, rgba(201,169,106,0.10), rgba(201,169,106,0.03) 45%, transparent 70%)",
       }}
       className="pointer-events-none fixed left-0 top-0 z-[1] hidden h-[560px] w-[560px] rounded-full md:block"
     />

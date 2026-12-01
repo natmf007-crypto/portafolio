@@ -15,9 +15,6 @@ export default {
         mute: "#8b8f99",
         gold: "#c9a96a",
         "gold-soft": "#e6cd96",
-        ruby: "#c2285a",
-        emerald: "#19b38a",
-        sapphire: "#4f7cff",
         hair: "rgba(239,234,226,0.1)",
       },
       keyframes: {

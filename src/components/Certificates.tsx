@@ -40,11 +40,11 @@ function CertImage({ src, alt, onOpen }: { src: string; alt: string; onOpen: () 
       onClick={onOpen}
       aria-label={`Ampliar: ${alt}`}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 1100 }}
-      className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-emerald/40 shadow-[0_30px_80px_-20px_rgba(25,179,138,0.35)]"
+      className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-gold/30 shadow-[0_30px_80px_-24px_rgba(201,169,106,0.28)]"
     >
       <img src={src} alt={alt} loading="lazy" className="block w-full" />
       <motion.span aria-hidden className="pointer-events-none absolute inset-0 mix-blend-soft-light" style={{ background: sheen }} />
-      <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-night/70 text-emerald opacity-0 backdrop-blur transition-opacity duration-500 group-hover:opacity-100">
+      <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-night/70 text-gold opacity-0 backdrop-blur transition-opacity duration-500 group-hover:opacity-100">
         <Maximize2 size={15} />
       </span>
     </motion.button>
@@ -62,7 +62,7 @@ function Cert({ c, i, onOpen }: { c: Certificate; i: number; onOpen: () => void 
         )}
       </Reveal>
       <Reveal delay={0.15 + i * 0.1} x={30} y={0}>
-        <p className="label text-emerald">{c.date}</p>
+        <p className="label text-gold">{c.date}</p>
         <h3 className="wordmark mt-5 text-[clamp(1.8rem,3.8vw,3.2rem)] font-light leading-[1.1] tracking-[0.07em]">
           {c.title}
         </h3>
@@ -72,7 +72,7 @@ function Cert({ c, i, onOpen }: { c: Certificate; i: number; onOpen: () => void 
             href={c.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-9 inline-flex items-center gap-3 bg-emerald px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.28em] text-night transition-colors hover:bg-[#2fd1a4]"
+            className="group mt-9 inline-flex items-center gap-3 bg-gold px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.28em] text-night transition-colors hover:bg-gold-soft"
           >
             Verificar
             <ArrowUpRight size={15} className="transition-transform duration-500 group-hover:rotate-45" />
@@ -90,9 +90,9 @@ export default function Certificates() {
 
   return (
     <section id="certificados" className="relative overflow-hidden border-y border-hair bg-surface">
-      <Orbs colors={["rgba(25,179,138,0.20)", "rgba(79,124,255,0.12)", "rgba(201,169,106,0.10)"]} />
+      <Orbs colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
       <div className="relative mx-auto max-w-6xl px-6 py-28 md:px-10 md:py-40">
-        <SectionTitle index="02" eyebrow="Reconocimientos" title="Certificados" colors={["#efeae2", "#8fe5c9", "#19b38a"]} />
+        <SectionTitle index="02" eyebrow="Reconocimientos" title="Certificados" colors={["#efeae2", "#e6cd96"]} />
 
         <div className="space-y-24">
           {certificates.map((c, i) => (

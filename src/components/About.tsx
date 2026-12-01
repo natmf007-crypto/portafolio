@@ -36,7 +36,7 @@ function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   return <motion.span ref={ref}>{text}</motion.span>;
 }
 
-const skillColors = ["#c9a96a", "#c2285a", "#4f7cff", "#19b38a"];
+const skillColors = ["#c9a96a"];
 
 export default function About() {
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -49,15 +49,15 @@ export default function About() {
 
   const stats = [
     { label: "Proyectos", value: projects.length, suffix: "", color: "#c9a96a" },
-    { label: "Herramientas", value: skills.length, suffix: "", color: "#4f7cff" },
-    { label: "Ganas de aprender", value: 100, suffix: "%", color: "#c2285a" },
+    { label: "Herramientas", value: skills.length, suffix: "", color: "#efeae2" },
+    { label: "Ganas de aprender", value: 100, suffix: "%", color: "#e6cd96" },
   ];
 
   return (
     <section id="sobre-mi" className="relative overflow-hidden">
-      <Orbs colors={["rgba(79,124,255,0.16)", "rgba(194,40,90,0.12)", "rgba(201,169,106,0.10)"]} />
+      <Orbs colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
       <div className="relative mx-auto max-w-6xl px-6 py-28 md:px-10 md:py-40">
-        <SectionTitle index="03" eyebrow="Perfil" title="Sobre mí" colors={["#efeae2", "#9db6ff", "#4f7cff"]} />
+        <SectionTitle index="03" eyebrow="Perfil" title="Sobre mí" colors={["#efeae2", "#e6cd96"]} />
 
         <p
           ref={textRef}
@@ -100,7 +100,7 @@ export default function About() {
               <div className="absolute bottom-1 left-[5px] top-2 w-px bg-hair" />
               <motion.div
                 className="absolute bottom-1 left-[5px] top-2 w-px origin-top"
-                style={{ scaleY: lineScale, backgroundImage: "linear-gradient(180deg,#c9a96a,#c2285a,#4f7cff)" }}
+                style={{ scaleY: lineScale, backgroundImage: "linear-gradient(180deg,#e6cd96,#8f7440)" }}
               />
               {timeline.map((t, i) => (
                 <Reveal key={i} delay={i * 0.08} className="relative pb-12 last:pb-0">

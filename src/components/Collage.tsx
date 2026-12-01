@@ -17,9 +17,9 @@ const places: Place[] = [
 function Chrome() {
   return (
     <div className="flex items-center gap-1.5 border-b border-white/10 bg-[#161922] px-3 py-2">
-      <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-      <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-      <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+      <span className="h-2 w-2 rounded-full bg-white/25" />
+      <span className="h-2 w-2 rounded-full bg-white/25" />
+      <span className="h-2 w-2 rounded-full bg-white/25" />
       <span className="ml-3 hidden h-4 flex-1 rounded bg-white/5 sm:block" />
     </div>
   );
@@ -59,7 +59,7 @@ function Frame({
       >
         <Chrome />
         <img src={src} alt={alt} loading="lazy" className="block w-full" />
-        <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-ruby/10 via-transparent to-gold/10" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-gold/10 via-transparent to-transparent" />
       </motion.button>
     </motion.div>
   );
