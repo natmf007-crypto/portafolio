@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { profile } from "../data";
 import Letters from "./Letters";
-import Orbs from "./Orbs";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease = [0.16, 1, 0.3, 1] as const;
 
 function RotatingRole() {
   const [i, setI] = useState(0);
@@ -14,7 +13,7 @@ function RotatingRole() {
     return () => clearInterval(t);
   }, []);
   return (
-    <span className="relative inline-block h-[1.5em] overflow-hidden align-bottom">
+    <span className="relative inline-block h-[1.4em] overflow-hidden align-bottom">
       <AnimatePresence mode="wait">
         <motion.span
           key={profile.roles[i]}
@@ -22,7 +21,7 @@ function RotatingRole() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
           transition={{ duration: 0.6, ease }}
-          className="inline-block text-gold-soft"
+          className="inline-block text-bone"
         >
           {profile.roles[i]}
         </motion.span>
@@ -31,113 +30,75 @@ function RotatingRole() {
   );
 }
 
+/** Portada: titular enorme que se encoge y se desvanece al hacer scroll. */
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 700], [0, 120]);
-  const fade = useTransform(scrollY, [0, 520], [1, 0]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.86]);
+  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 90]);
 
   const words = profile.name.split(" ");
   const last = words[words.length - 1];
   const first = words.slice(0, -1).join(" ");
 
   return (
-    <section ref={ref} id="inicio" className="relative flex min-h-screen flex-col overflow-hidden">
-      <Orbs />
+    <section ref={ref} id="inicio" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden">
       <div
         aria-hidden
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(239,234,226,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(239,234,226,0.035) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-          maskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%)",
-        }}
+        className="pointer-events-none absolute left-1/2 top-[38%] h-[60vw] w-[60vw] max-w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(41,151,255,0.16), transparent 65%)", filter: "blur(40px)" }}
       />
-
-      <motion.div
-        style={{ y, opacity: fade }}
-        className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 pb-24 pt-32 text-center md:px-10"
-      >
-        <motion.div
+      <motion.div style={{ scale, opacity, y }} className="relative z-10 mx-auto w-full max-w-[1100px] px-6 pb-20 pt-28 text-center">
+        <motion.p
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="mb-10 flex items-center gap-4"
+          transition={{ duration: 1, delay: 0.2, ease }}
+          className="text-[17px] font-semibold text-white/80 md:text-[21px]"
         >
-          <span className="h-px w-10 bg-gradient-to-r from-transparent to-gold" />
-          <span className="label text-mute">Universidad Iberoamericana</span>
-          <span className="h-px w-10 bg-gradient-to-l from-transparent to-gold" />
-        </motion.div>
+          Ingeniería en Inteligencia Artificial · Universidad Iberoamericana
+        </motion.p>
 
-        <h1 className="wordmark text-[clamp(2.1rem,7.2vw,7.4rem)] font-light tracking-[0.06em]">
+        <h1 className="wordmark mt-5 text-[clamp(2.8rem,9.4vw,8rem)] leading-[1.02]">
           <span className="block">
-            <Letters text={first} delay={0.5} colors={["#efeae2", "#efeae2", "#e6cd96"]} />
+            <Letters text={first} delay={0.35} colors={["#f5f5f7", "#f5f5f7", "#a1a1a6"]} />
           </span>
-          <span className="mt-[0.12em] block font-medium">
-            <Letters text={last} delay={0.95} colors={["#e6cd96", "#c9a96a"]} />
+          <span className="block">
+            <Letters text={last} delay={0.75} colors={["#6cb4ff", "#2997ff", "#5e5ce6"]} />
           </span>
         </h1>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.7, ease }}
-          className="wordmark mt-10 text-sm font-light tracking-[0.3em] text-bone/80 md:text-base"
-        >
-          Ingeniería en Inteligencia Artificial
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.85, ease }}
-          className="mt-4 text-[15px] text-mute"
+          transition={{ duration: 1, delay: 1.3, ease }}
+          className="mt-8 text-[19px] text-mute md:text-[24px]"
         >
           Me enfoco en <RotatingRole />
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 2.05, ease }}
-          className="mt-12 flex flex-wrap items-center justify-center gap-4"
+          transition={{ duration: 1, delay: 1.5, ease }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4"
         >
           <a
             href="#proyectos"
-            className="group relative inline-flex items-center gap-3 overflow-hidden bg-gold px-8 py-4 text-[11px] font-medium uppercase tracking-[0.3em] text-night transition-colors duration-500 hover:bg-gold-soft"
+            className="rounded-full bg-gold px-7 py-3 text-[17px] text-white transition-colors duration-300 hover:bg-[#0077ed]"
           >
-            <span className="absolute inset-y-0 w-1/3 animate-shine bg-white/40" aria-hidden />
-            <span className="relative">Ver trabajo</span>
-            <ArrowUpRight size={15} className="relative transition-transform duration-500 group-hover:rotate-45" />
+            Ver trabajo
           </a>
           <a
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 border border-hair px-8 py-4 text-[11px] font-medium uppercase tracking-[0.3em] text-bone transition-all duration-500 hover:border-gold hover:bg-gold/10"
+            className="group inline-flex items-center gap-1 text-[17px] text-gold transition-colors hover:text-gold-soft"
           >
             GitHub
-            <ArrowUpRight size={15} className="transition-transform duration-500 group-hover:rotate-45" />
+            <ChevronRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
           </a>
         </motion.div>
-      </motion.div>
-
-
-
-      {/* indicador de scroll */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.6, duration: 1 }}
-        className="absolute bottom-8 left-6 z-10 hidden items-center gap-4 md:left-10 md:flex"
-        aria-hidden
-      >
-        <span className="relative block h-14 w-px overflow-hidden bg-hair">
-          <span className="absolute inset-0 animate-scrollline bg-gold" />
-        </span>
-        <span className="label text-mute">Desliza</span>
       </motion.div>
     </section>
   );

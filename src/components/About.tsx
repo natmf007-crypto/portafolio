@@ -11,7 +11,6 @@ import {
 } from "framer-motion";
 import { profile, projects, skills, timeline } from "../data";
 import { asset } from "../lib";
-import Orbs from "./Orbs";
 import Reveal from "./Reveal";
 import SectionTitle from "./SectionTitle";
 
@@ -59,12 +58,12 @@ function Portrait() {
           aria-hidden
           variants={{ hidden: { opacity: 0, x: 0, y: 0 }, show: { opacity: 1, x: 14, y: 14 } }}
           transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 border border-gold/50"
+          className="absolute inset-0 rounded-[28px] bg-white/[0.06]"
         />
         <motion.div
           variants={{ hidden: { clipPath: "inset(100% 0 0 0)" }, show: { clipPath: "inset(0% 0 0 0)" } }}
           transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden bg-white"
+          className="relative overflow-hidden rounded-[28px] bg-white"
         >
           <motion.img
             src={asset("foto.jpg")}
@@ -77,12 +76,12 @@ function Portrait() {
           />
         </motion.div>
       </div>
-      <figcaption className="label mt-9 text-mute">{profile.name}</figcaption>
+      <figcaption className="mt-9 text-[15px] text-mute">{profile.name}</figcaption>
     </motion.figure>
   );
 }
 
-const skillColors = ["#c9a96a"];
+const skillColors = ["#2997ff"];
 
 export default function About() {
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -94,22 +93,21 @@ export default function About() {
   const lineScale = useSpring(lp, { stiffness: 100, damping: 26 });
 
   const stats = [
-    { label: "Proyectos", value: projects.length, suffix: "", color: "#c9a96a" },
-    { label: "Herramientas", value: skills.length, suffix: "", color: "#efeae2" },
-    { label: "Ganas de aprender", value: 100, suffix: "%", color: "#e6cd96" },
+    { label: "Proyectos", value: projects.length, suffix: "", color: "#2997ff" },
+    { label: "Herramientas", value: skills.length, suffix: "", color: "#f5f5f7" },
+    { label: "Ganas de aprender", value: 100, suffix: "%", color: "#6cb4ff" },
   ];
 
   return (
     <section id="sobre-mi" className="relative overflow-hidden">
-      <Orbs colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
-      <div className="relative mx-auto max-w-6xl px-6 py-28 md:px-10 md:py-40">
-        <SectionTitle index="03" eyebrow="Perfil" title="Sobre mí" colors={["#efeae2", "#e6cd96"]} />
+      <div className="relative mx-auto max-w-[1100px] px-6 py-24 md:py-36">
+        <SectionTitle index="03" eyebrow="Perfil" title="Sobre mí" />
 
         <div className="grid items-start gap-14 md:grid-cols-[minmax(0,340px)_1fr] md:gap-16">
           <Portrait />
           <p
             ref={textRef}
-            className="wordmark max-w-3xl text-[clamp(1.5rem,3vw,2.5rem)] font-light normal-case leading-[1.3] tracking-[0.03em] md:pt-4"
+            className="wordmark max-w-3xl text-[clamp(1.5rem,3.2vw,2.5rem)] leading-[1.25] md:pt-4"
             style={{ textTransform: "none" }}
           >
             {words.map((w, i) => (
@@ -118,20 +116,20 @@ export default function About() {
           </p>
         </div>
 
-        <div className="mt-20 grid border-y border-hair sm:grid-cols-3">
+        <div className="mt-20 grid gap-4 sm:grid-cols-3">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1}>
               <motion.div
                 whileHover={{ y: -4 }}
-                className={`group relative px-2 py-10 sm:px-8 ${i > 0 ? "sm:border-l sm:border-hair" : "sm:pl-0"}`}
+                className={`group relative overflow-hidden rounded-[28px] bg-panel px-8 py-10`}
               >
                 <div
-                  className="wordmark text-7xl font-light leading-none md:text-8xl"
+                  className="wordmark text-6xl leading-none md:text-8xl"
                   style={{ color: s.color }}
                 >
                   <Counter to={s.value} suffix={s.suffix} />
                 </div>
-                <p className="label mt-5 text-mute">{s.label}</p>
+                <p className="mt-4 text-[17px] text-mute">{s.label}</p>
                 <span
                   aria-hidden
                   className="absolute bottom-0 left-0 h-px w-0 transition-all duration-700 group-hover:w-full"
@@ -144,12 +142,12 @@ export default function About() {
 
         <div className="mt-24 grid gap-20 lg:grid-cols-[1.25fr_1fr]">
           <div>
-            <p className="label mb-10 text-gold-soft">Trayectoria</p>
+            <p className="mb-8 text-[24px] font-semibold text-bone">Trayectoria</p>
             <div ref={lineRef} className="relative pl-10">
               <div className="absolute bottom-1 left-[5px] top-2 w-px bg-hair" />
               <motion.div
                 className="absolute bottom-1 left-[5px] top-2 w-px origin-top"
-                style={{ scaleY: lineScale, backgroundImage: "linear-gradient(180deg,#e6cd96,#8f7440)" }}
+                style={{ scaleY: lineScale, backgroundImage: "linear-gradient(180deg,#6cb4ff,#2997ff)" }}
               />
               {timeline.map((t, i) => (
                 <Reveal key={i} delay={i * 0.08} className="relative pb-12 last:pb-0">
@@ -157,19 +155,19 @@ export default function About() {
                     className="absolute -left-10 top-1.5 h-[11px] w-[11px] rounded-full border bg-night"
                     style={{ borderColor: skillColors[i % skillColors.length] }}
                   />
-                  <p className="label" style={{ color: skillColors[i % skillColors.length] }}>
+                  <p className="text-[14px] font-semibold" style={{ color: skillColors[i % skillColors.length] }}>
                     {t.year}
                   </p>
-                  <h3 className="wordmark mt-3 text-xl font-light leading-tight tracking-[0.06em] md:text-2xl">{t.title}</h3>
-                  <p className="mt-2 text-[13px] text-mute">{t.place}</p>
-                  <p className="mt-3 max-w-md text-[15px] leading-relaxed text-bone/70">{t.text}</p>
+                  <h3 className="wordmark mt-2 text-xl leading-tight md:text-2xl">{t.title}</h3>
+                  <p className="mt-1 text-[15px] text-mute">{t.place}</p>
+                  <p className="mt-3 max-w-md text-[17px] leading-relaxed text-mute">{t.text}</p>
                 </Reveal>
               ))}
             </div>
           </div>
 
           <div>
-            <p className="label mb-10 text-gold-soft">Herramientas</p>
+            <p className="mb-8 text-[24px] font-semibold text-bone">Herramientas</p>
             <ul className="border-t border-hair">
               {skills.map((s, i) => {
                 const c = skillColors[i % skillColors.length];
@@ -181,10 +179,10 @@ export default function About() {
                         className="absolute inset-y-0 left-0 w-0 transition-all duration-700 group-hover:w-full"
                         style={{ background: `linear-gradient(90deg, ${c}26, transparent)` }}
                       />
-                      <span className="wordmark relative text-lg font-light tracking-[0.1em] transition-transform duration-500 group-hover:translate-x-2">
+                      <span className="relative text-[19px] transition-transform duration-500 group-hover:translate-x-2">
                         {s}
                       </span>
-                      <span className="label relative" style={{ color: c }}>
+                      <span className="relative text-[14px]" style={{ color: c }}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
                     </li>

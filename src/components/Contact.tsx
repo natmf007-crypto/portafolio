@@ -1,7 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "../data";
 import Letters from "./Letters";
-import Orbs from "./Orbs";
 
 export default function Contact() {
   const social = [
@@ -10,40 +9,30 @@ export default function Contact() {
   ].filter(Boolean) as { href: string; label: string }[];
 
   return (
-    <section id="contacto" className="relative overflow-hidden border-t border-hair">
-      <Orbs colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
-      <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-32 md:px-10 md:pb-32 md:pt-44">
-        <div className="mb-8 flex items-center gap-4">
-          <span className="label text-gold-soft">04</span>
-          <span className="h-px w-20 bg-gradient-to-r from-gold to-transparent" />
-          <span className="label text-mute">Escríbeme</span>
-        </div>
+    <section id="contacto" className="relative overflow-hidden bg-surface">
+      <div className="relative mx-auto max-w-[1100px] px-6 pb-24 pt-32 md:px-10 md:pb-32 md:pt-44">
+        <p className="mb-3 text-[17px] font-semibold text-gold md:text-[21px]">Escríbeme</p>
 
-        <h2 className="wordmark text-[clamp(2.6rem,11vw,10rem)] font-light tracking-[0.05em]">
-          <Letters text="Contacto" trigger="view" colors={["#efeae2", "#e6cd96", "#c9a96a"]} stagger={0.06} />
+        <h2 className="wordmark text-[clamp(3rem,10vw,8rem)] tracking-tight">
+          <Letters text="Contacto" trigger="view" colors={["#f5f5f7", "#f5f5f7", "#a1a1a6"]} stagger={0.06} />
         </h2>
 
-        <p className="mt-8 max-w-md text-[15px] leading-relaxed text-mute">
+        <p className="mt-8 max-w-lg text-[19px] leading-relaxed text-mute">
           Si quieres colaborar o tienes una pregunta sobre alguno de mis proyectos, escríbeme.
         </p>
 
         {profile.email && (
             <a
               href={`mailto:${profile.email}`}
-              className="group relative mt-14 inline-flex max-w-full items-center gap-4 break-all"
+              className="group relative mt-12 inline-flex max-w-full items-center gap-3 break-all"
             >
-              <span className="wordmark text-[clamp(1.15rem,3.6vw,2.8rem)] font-light normal-case tracking-[0.04em] transition-colors duration-500 group-hover:text-gold-soft" style={{ textTransform: "none" }}>
+              <span className="wordmark text-[clamp(1.2rem,3.4vw,2.4rem)] text-gold" style={{ textTransform: "none" }}>
                 {profile.email}
               </span>
               <ArrowUpRight
                 strokeWidth={1.25}
                 className="shrink-0 text-gold"
                 size={32}
-              />
-              <span className="absolute -bottom-3 left-0 h-px w-full bg-hair" />
-              <span
-                className="absolute -bottom-3 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-700 group-hover:scale-x-100"
-                style={{ backgroundImage: "linear-gradient(90deg,#c9a96a,#e6cd96)" }}
               />
             </a>
         )}
@@ -55,10 +44,9 @@ export default function Contact() {
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative label text-mute transition-colors hover:text-bone"
+              className="group relative text-[17px] text-gold transition-colors hover:text-gold-soft"
             >
               {s.label}
-              <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100" />
             </a>
           ))}
         </div>

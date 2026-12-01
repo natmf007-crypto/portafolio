@@ -4,7 +4,6 @@ import { ArrowUpRight, Maximize2 } from "lucide-react";
 import { certificates, type Certificate } from "../data";
 import { asset } from "../lib";
 import Lightbox from "./Lightbox";
-import Orbs from "./Orbs";
 import Reveal from "./Reveal";
 import SectionTitle from "./SectionTitle";
 
@@ -40,11 +39,11 @@ function CertImage({ src, alt, onOpen }: { src: string; alt: string; onOpen: () 
       onClick={onOpen}
       aria-label={`Ampliar: ${alt}`}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 1100 }}
-      className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-gold/30 shadow-[0_30px_80px_-24px_rgba(201,169,106,0.28)]"
+      className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[28px] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]"
     >
       <img src={src} alt={alt} loading="lazy" className="block w-full" />
       <motion.span aria-hidden className="pointer-events-none absolute inset-0 mix-blend-soft-light" style={{ background: sheen }} />
-      <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-night/70 text-gold opacity-0 backdrop-blur transition-opacity duration-500 group-hover:opacity-100">
+      <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-gold opacity-0 backdrop-blur transition-opacity duration-500 group-hover:opacity-100">
         <Maximize2 size={15} />
       </span>
     </motion.button>
@@ -62,20 +61,20 @@ function Cert({ c, i, onOpen }: { c: Certificate; i: number; onOpen: () => void 
         )}
       </Reveal>
       <Reveal delay={0.15 + i * 0.1} x={30} y={0}>
-        <p className="label text-gold">{c.date}</p>
-        <h3 className="wordmark mt-5 text-[clamp(1.8rem,3.8vw,3.2rem)] font-light leading-[1.1] tracking-[0.07em]">
+        <p className="text-[14px] font-semibold text-gold">{c.date}</p>
+        <h3 className="wordmark mt-5 text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.1]">
           {c.title}
         </h3>
-        <p className="mt-4 text-[14px] leading-relaxed text-mute">{c.issuer}</p>
+        <p className="mt-4 text-[17px] leading-relaxed text-mute">{c.issuer}</p>
         {c.link && (
           <a
             href={c.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-9 inline-flex items-center gap-3 bg-gold px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.28em] text-night transition-colors hover:bg-gold-soft"
+            className="group mt-8 inline-flex items-center gap-1 rounded-full bg-gold px-7 py-3 text-[17px] text-white transition-colors hover:bg-[#0077ed]"
           >
             Verificar
-            <ArrowUpRight size={15} className="transition-transform duration-500 group-hover:rotate-45" />
+            <ArrowUpRight size={16} />
           </a>
         )}
       </Reveal>
@@ -89,9 +88,8 @@ export default function Certificates() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="certificados" className="relative overflow-hidden border-y border-hair bg-surface">
-      <Orbs colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
-      <div className="relative mx-auto max-w-6xl px-6 py-28 md:px-10 md:py-40">
+    <section id="certificados" className="relative overflow-hidden bg-surface">
+      <div className="relative mx-auto max-w-[1100px] px-6 py-24 md:py-36">
         <SectionTitle index="02" eyebrow="Reconocimientos" title="Certificados" colors={["#efeae2", "#e6cd96"]} />
 
         <div className="space-y-24">
