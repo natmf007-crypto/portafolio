@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { profile } from "../data";
 import Letters from "./Letters";
 import Orbs from "./Orbs";
-import VelocityMarquee from "./VelocityMarquee";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -32,38 +31,11 @@ function RotatingRole() {
   );
 }
 
-/** Sello giratorio con texto en círculo. */
-function Seal() {
-  return (
-    <div className="relative h-32 w-32 md:h-44 md:w-44">
-      <svg viewBox="0 0 200 200" className="absolute inset-0 animate-spinslow">
-        <defs>
-          <path id="seal-circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
-          <linearGradient id="seal-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#e6cd96" />
-            <stop offset="50%" stopColor="#c9a96a" />
-            <stop offset="100%" stopColor="#e6cd96" />
-          </linearGradient>
-        </defs>
-        <text fontFamily="Jost, sans-serif" fontSize="13.5" fontWeight="500" fill="url(#seal-grad)">
-          <textPath href="#seal-circle" textLength="500" lengthAdjust="spacing">
-            PORTAFOLIO ✦ INTELIGENCIA ARTIFICIAL ✦ IBERO ✦ 2026 ✦
-          </textPath>
-        </text>
-      </svg>
-      <div className="absolute inset-[22%] flex items-center justify-center rounded-full border border-gold/50">
-        <span className="wordmark text-lg font-medium tracking-[0.1em] text-gold-soft md:text-2xl">NMF</span>
-      </div>
-    </div>
-  );
-}
-
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 700], [0, 120]);
   const fade = useTransform(scrollY, [0, 520], [1, 0]);
-  const sealY = useTransform(scrollY, [0, 800], [0, -140]);
 
   const words = profile.name.split(" ");
   const last = words[words.length - 1];
@@ -152,31 +124,14 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* sello giratorio */}
-      <motion.div
-        style={{ y: sealY }}
-        initial={{ opacity: 0, scale: 0.6, rotate: -30 }}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={{ duration: 1.4, delay: 2.2, ease }}
-        className="absolute bottom-28 right-5 z-10 hidden sm:block md:right-12"
-      >
-        <Seal />
-      </motion.div>
 
-      {/* cinta de texto que reacciona al scroll */}
-      <div className="relative z-10 border-y border-hair bg-night/60 py-5 backdrop-blur-sm">
-        <VelocityMarquee
-          text="INTELIGENCIA ARTIFICIAL ✦ REDES ✦ LÓGICA MATEMÁTICA ✦ DESARROLLO WEB ✦"
-          className="wordmark text-outline-gold text-[clamp(1.8rem,4.2vw,3.6rem)] font-light tracking-[0.12em]"
-        />
-      </div>
 
       {/* indicador de scroll */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.6, duration: 1 }}
-        className="absolute bottom-24 left-6 z-10 hidden items-center gap-4 md:left-10 md:flex"
+        className="absolute bottom-8 left-6 z-10 hidden items-center gap-4 md:left-10 md:flex"
         aria-hidden
       >
         <span className="relative block h-14 w-px overflow-hidden bg-hair">
