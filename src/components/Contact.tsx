@@ -1,31 +1,7 @@
-import { useRef, type MouseEvent, type ReactNode } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "../data";
 import Letters from "./Letters";
 import Orbs from "./Orbs";
-
-/** Se acerca ligeramente al cursor. */
-function Magnetic({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 16 });
-  const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 16 });
-  function move(e: MouseEvent) {
-    const r = ref.current?.getBoundingClientRect();
-    if (!r) return;
-    x.set((e.clientX - (r.left + r.width / 2)) * 0.28);
-    y.set((e.clientY - (r.top + r.height / 2)) * 0.28);
-  }
-  function leave() {
-    x.set(0);
-    y.set(0);
-  }
-  return (
-    <motion.div ref={ref} onMouseMove={move} onMouseLeave={leave} style={{ x, y }}>
-      {children}
-    </motion.div>
-  );
-}
 
 export default function Contact() {
   const social = [
@@ -52,7 +28,6 @@ export default function Contact() {
         </p>
 
         {profile.email && (
-          <Magnetic>
             <a
               href={`mailto:${profile.email}`}
               className="group relative mt-14 inline-flex max-w-full items-center gap-4 break-all"
@@ -62,7 +37,7 @@ export default function Contact() {
               </span>
               <ArrowUpRight
                 strokeWidth={1.25}
-                className="shrink-0 text-gold transition-transform duration-500 group-hover:rotate-45"
+                className="shrink-0 text-gold"
                 size={32}
               />
               <span className="absolute -bottom-3 left-0 h-px w-full bg-hair" />
@@ -71,7 +46,6 @@ export default function Contact() {
                 style={{ backgroundImage: "linear-gradient(90deg,#c9a96a,#e6cd96)" }}
               />
             </a>
-          </Magnetic>
         )}
 
         <div className="mt-16 flex flex-wrap gap-x-10 gap-y-4">

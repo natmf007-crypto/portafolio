@@ -2,18 +2,25 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
 import type { Problem } from "../data";
+import { asset } from "../lib";
 
 const REPO = "https://github.com/natmf007-crypto/pensamiento/blob/main/";
 
 /** "Resolución de problemas": acordeón de ejercicios con planteamiento, método y código. */
-export default function Problems({ problems }: { problems: Problem[] }) {
+export default function Problems({
+  problems,
+  label = "Resolución de problemas",
+}: {
+  problems: Problem[];
+  label?: string;
+}) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
     <div>
       <div className="mb-6 flex items-center gap-4">
         <span className="h-px w-10 bg-gradient-to-r from-gold to-transparent" />
-        <p className="label text-gold">Resolución de problemas</p>
+        <p className="label text-gold">{label}</p>
       </div>
 
       <div className="border-t border-hair">
@@ -85,7 +92,7 @@ export default function Problems({ problems }: { problems: Problem[] }) {
                             <span className="h-2 w-2 rounded-full bg-white/20" />
                           </span>
                           <a
-                            href={REPO + p.file}
+                            href={p.href ? asset(p.href) : REPO + p.file}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="group/f inline-flex items-center gap-1.5 text-[11px] text-mute transition-colors hover:text-gold-soft"
