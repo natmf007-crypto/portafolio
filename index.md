@@ -2,24 +2,40 @@
 layout: default
 title: Inicio
 nav_order: 1
+permalink: /
 ---
 
-# Plantilla de documentación con Just the Docs
+<div class="hero">
+  <span class="hero__eyebrow">Ingeniería · Portafolio</span>
+  <h1>Hola, soy [Tu nombre].</h1>
+  <p>Aquí reúno los proyectos que he construido, los certificados que he obtenido y un poco sobre cómo trabajo.</p>
+  <p>
+    <a href="{{ '/proyectos/' | relative_url }}" class="btn btn-primary">Ver proyectos</a>
+    <a href="{{ '/certificados/' | relative_url }}" class="btn btn-outline">Certificados</a>
+  </p>
+</div>
 
-Este repositorio está diseñado para entender como utilizar la plantilla de repositorio que utiliza **"Just the docs"** de Jekyll y el lenguaje **"Markdown"**:
+## Qué encontrarás aquí
 
-1. **Crear y publicar** el sitio en GitHub Pages.
-2. Aprender la **estructura** típica de un repo de documentación.
-3. Dominar **Markdown** (texto, listas, tablas, código).
-4. Configurar la **navegación** (sidebar, secciones, orden).
-5. Agregar **imágenes, videos** y otros recursos.
-6. Ajustar **estilos** (logo, colores, footer).
-
-
-Contenido:
-- [1. Publicar en GitHub Pages](01-publicar-en-github-pages.md)
-- [2. Estructura del repositorio](02-estructura-del-repo.md)
-- [3. Escribir en Markdown](03-markdown.md)
-- [4. Personalización visual](04-estilos.md)
-- [5. Resolucion de problemas](05-resolucion.md)
-
+<div class="cards">
+  <div class="card">
+    <h3>Proyectos</h3>
+    <p>Código, ejercicios y sitios web, cada uno con su enlace y las tecnologías usadas.</p>
+    <a href="{{ '/proyectos/' | relative_url }}">Ir a proyectos →</a>
+  </div>
+  <div class="card">
+    <h3>Certificados</h3>
+    <p>Cursos y reconocimientos, con emisor, fecha y enlace para verificarlos.</p>
+    <a href="{{ '/certificados/' | relative_url }}">Ver certificados →</a>
+  </div>
+  <div class="card">
+    <h3>Sobre mí</h3>
+    <p>Formación, intereses y las herramientas con las que trabajo.</p>
+    <a href="{{ '/sobre-mi/' | relative_url }}">Conocerme →</a>
+  </div>
+  <div class="card">
+    <h3>Contacto</h3>
+    <p>Dónde encontrarme y cómo escribirme.</p>
+    <a href="{{ '/contacto/' | relative_url }}">Contactar →</a>
+  </div>
+</div>
