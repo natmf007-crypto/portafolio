@@ -13,11 +13,12 @@ export default function Orbs({
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+      // Ocupa todo el ancho de la pantalla (los bordes laterales quedan fuera de vista) y se
+      // desvanece solo arriba y abajo, así no hay ninguna línea de corte visible.
+      className={`pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden ${className}`}
       style={{
-        // Desvanecido en todos los bordes: el brillo se funde con el fondo, sin línea de corte.
-        maskImage: "radial-gradient(ellipse 80% 72% at 50% 50%, #000 30%, transparent 100%)",
-        WebkitMaskImage: "radial-gradient(ellipse 80% 72% at 50% 50%, #000 30%, transparent 100%)",
+        maskImage: "linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%)",
+        WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%)",
       }}
     >
       <span

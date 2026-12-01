@@ -35,7 +35,7 @@ function LinkBtn({ href, children, primary = false }: { href: string; children: 
 function Featured({ p }: { p: Project }) {
   return (
     <div className="relative mb-24 md:mb-32">
-      <Orbs className="!-inset-x-[6vw] !-inset-y-48" colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
+      <Orbs className="!-inset-y-56" colors={["rgba(201,169,106,0.12)", "rgba(239,234,226,0.05)", "rgba(143,116,64,0.12)"]} />
       <div className="relative">
         <div className="grid gap-10 md:grid-cols-[1.15fr_1fr] md:items-end">
           <div>
