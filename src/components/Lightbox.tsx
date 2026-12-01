@@ -37,7 +37,7 @@ export default function Lightbox({ items, index, onClose, onChange }: Props) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-night/92 p-4 backdrop-blur-xl md:p-12"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/92 p-4 backdrop-blur-xl md:p-12"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -51,12 +51,12 @@ export default function Lightbox({ items, index, onClose, onChange }: Props) {
             exit={{ opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-full max-w-full rounded-md border border-hair object-contain shadow-2xl shadow-black"
+            className="max-h-full max-w-full rounded-2xl object-contain shadow-2xl shadow-black"
           />
           <button
             aria-label="Cerrar"
             onClick={onClose}
-            className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-hair bg-night/70 text-bone transition-colors hover:border-gold hover:text-gold"
+            className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 backdrop-blur text-bone transition-colors hover:bg-white/25"
           >
             <X size={20} />
           </button>
@@ -68,7 +68,7 @@ export default function Lightbox({ items, index, onClose, onChange }: Props) {
                   e.stopPropagation();
                   onChange((index - 1 + items.length) % items.length);
                 }}
-                className="absolute left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-hair bg-night/70 text-bone transition-colors hover:border-gold hover:text-gold"
+                className="absolute left-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 backdrop-blur text-bone transition-colors hover:bg-white/25"
               >
                 <ChevronLeft size={22} />
               </button>
@@ -78,11 +78,11 @@ export default function Lightbox({ items, index, onClose, onChange }: Props) {
                   e.stopPropagation();
                   onChange((index + 1) % items.length);
                 }}
-                className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-hair bg-night/70 text-bone transition-colors hover:border-gold hover:text-gold"
+                className="absolute right-4 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 backdrop-blur text-bone transition-colors hover:bg-white/25"
               >
                 <ChevronRight size={22} />
               </button>
-              <p className="label absolute bottom-5 left-1/2 -translate-x-1/2 text-mute">
+              <p className="absolute bottom-5 text-[13px] left-1/2 -translate-x-1/2 text-mute">
                 {index + 1} / {items.length}
               </p>
             </>

@@ -19,8 +19,7 @@ export default function Problems({
   return (
     <div>
       <div className="mb-6 flex items-center gap-4">
-        <span className="h-px w-10 bg-gradient-to-r from-gold to-transparent" />
-        <p className="label text-gold">{label}</p>
+        <p className="text-[21px] font-semibold text-bone">{label}</p>
       </div>
 
       <div className="border-t border-hair">
@@ -33,10 +32,10 @@ export default function Problems({
                 aria-expanded={isOpen}
                 className="group flex w-full items-center gap-4 py-6 text-left md:gap-8"
               >
-                <span className="label w-8 shrink-0 text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <span className="w-8 shrink-0 text-gold">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1">
                   <span
-                    className={`wordmark block text-[clamp(1.1rem,2.4vw,1.7rem)] font-light tracking-[0.06em] transition-colors duration-500 ${
+                    className={`wordmark block text-[clamp(1.15rem,2.2vw,1.55rem)] transition-colors duration-500 ${
                       isOpen ? "text-gold-soft" : "group-hover:text-gold-soft"
                     }`}
                   >
@@ -44,7 +43,7 @@ export default function Problems({
                   </span>
                   <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                     {p.tags.map((t) => (
-                      <span key={t} className="label !text-[0.6rem] text-mute">
+                      <span key={t} className="text-[13px] text-mute">
                         {t}
                       </span>
                     ))}
@@ -53,7 +52,7 @@ export default function Problems({
                 <motion.span
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ duration: 0.4 }}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hair text-gold transition-colors group-hover:border-gold"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-bone transition-colors group-hover:bg-white/20"
                 >
                   <Plus size={18} strokeWidth={1.25} />
                 </motion.span>
@@ -70,10 +69,10 @@ export default function Problems({
                   >
                     <div className="grid gap-10 pb-10 md:grid-cols-[1fr_1.1fr] md:pl-16">
                       <div>
-                        <p className="label text-mute">El problema</p>
+                        <p className="text-[13px] font-semibold text-gold">El problema</p>
                         <p className="mt-3 text-[15px] leading-relaxed text-bone/85">{p.statement}</p>
 
-                        <p className="label mt-8 text-mute">Cómo lo resolví</p>
+                        <p className="mt-8 text-[13px] font-semibold text-gold">Cómo lo resolví</p>
                         <ol className="mt-3 space-y-4">
                           {p.approach.map((step, k) => (
                             <li key={k} className="flex gap-4 text-[14.5px] leading-relaxed text-bone/70">
@@ -84,7 +83,7 @@ export default function Problems({
                         </ol>
                       </div>
 
-                      <div className="min-w-0 self-start overflow-hidden rounded-md border border-hair bg-black/40">
+                      <div className="min-w-0 self-start overflow-hidden rounded-2xl bg-black/50">
                         <div className="flex items-center justify-between border-b border-hair px-4 py-2.5">
                           <span className="flex items-center gap-1.5">
                             <span className="h-2 w-2 rounded-full bg-white/20" />

@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ["Jost", "Futura", "Century Gothic", "sans-serif"],
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["SF Pro Display", "-apple-system", "BlinkMacSystemFont", "Inter", "Helvetica Neue", "sans-serif"],
+        sans: ["SF Pro Text", "-apple-system", "BlinkMacSystemFont", "Inter", "Helvetica Neue", "sans-serif"],
       },
       colors: {
-        night: "#07080b",
-        surface: "#0d0f14",
-        panel: "#12151c",
-        bone: "#efeae2",
-        mute: "#8b8f99",
-        gold: "#c9a96a",
-        "gold-soft": "#e6cd96",
-        hair: "rgba(239,234,226,0.1)",
+        night: "#000000",
+        surface: "#0b0b0c",
+        panel: "#1d1d1f",
+        bone: "#f5f5f7",
+        mute: "#86868b",
+        gold: "#2997ff",
+        "gold-soft": "#6cb4ff",
+        hair: "rgba(255,255,255,0.14)",
       },
       keyframes: {
         drift1: {
