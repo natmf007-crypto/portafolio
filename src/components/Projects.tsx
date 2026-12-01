@@ -6,6 +6,7 @@ import Collage from "./Collage";
 import DocViewer from "./DocViewer";
 import Letters from "./Letters";
 import Orbs from "./Orbs";
+import Problems from "./Problems";
 import Reveal from "./Reveal";
 import SectionTitle from "./SectionTitle";
 
@@ -159,6 +160,11 @@ function Row({ p, i, accent }: { p: Project; i: number; accent: string }) {
             <ArrowUpRight size={22} strokeWidth={1.25} />
           </motion.span>
         </div>
+        {p.problems && (
+          <div className="relative pb-12 md:pb-16 md:pl-[5rem]">
+            <Problems problems={p.problems} />
+          </div>
+        )}
       </article>
     </Reveal>
   );
