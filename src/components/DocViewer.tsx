@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Download, FileText } from "lucide-react";
 import { asset } from "../lib";
 
-type Props = { doc: { title: string; file: string; pages: number; note: string } };
+type Props = { doc: { title: string; file: string; pages: number; note: string; cover?: string } };
 
 /** Tarjeta del documento con visor de PDF desplegable. */
 export default function DocViewer({ doc }: Props) {
@@ -21,7 +21,7 @@ export default function DocViewer({ doc }: Props) {
           >
             <FileText size={18} className="text-gold" />
             <div>
-              <p className="wordmark text-[10px] text-gold-soft">Aromatica</p>
+              <p className="wordmark text-[10px] text-gold-soft">{doc.cover ?? doc.title}</p>
               <span className="mt-1 block h-px w-8 bg-gold/70" />
             </div>
           </motion.div>

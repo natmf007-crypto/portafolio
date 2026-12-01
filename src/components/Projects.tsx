@@ -161,6 +161,11 @@ function Row({ p, i, accent }: { p: Project; i: number; accent: string }) {
                     <Problems problems={p.problems} label={p.problemsLabel} />
                   </div>
                 )}
+                {p.doc && (
+                  <div className="mt-10">
+                    <DocViewer doc={p.doc} />
+                  </div>
+                )}
                 {p.source && (
                   <div className="mt-10">
                     <FullCode source={p.source} />
