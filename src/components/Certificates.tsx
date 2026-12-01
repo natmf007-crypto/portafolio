@@ -34,7 +34,10 @@ function CertCard({ c }: { c: (typeof certificates)[number] }) {
 
 /** Carrusel infinito: se pausa al pasar el cursor. */
 export default function Certificates() {
-  const loop = [...certificates, ...certificates];
+  // Repite las tarjetas hasta llenar la pantalla; las dos mitades son idénticas para que el bucle sea continuo.
+  const reps = Math.max(1, Math.ceil(6 / certificates.length));
+  const half = Array.from({ length: reps }, () => certificates).flat();
+  const loop = [...half, ...half];
   return (
     <section id="certificados" className="relative py-28">
       <div className="mx-auto max-w-6xl px-6">
