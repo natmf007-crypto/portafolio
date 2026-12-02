@@ -8,7 +8,7 @@ export const profile = {
   tagline:
     "Construyo proyectos que mezclan lógica, datos y diseño. Aquí reúno lo que he hecho y lo que he aprendido.",
   about:
-    "Soy estudiante de Ingeniería en Inteligencia Artificial en la Universidad Iberoamericana. Tengo 19 años, soy mexicano y soy buen líder. Me gusta entender cómo funcionan las cosas, y por eso me inclino por la ingeniería. Soy sociable, trabajo bien en equipo y me gusta dar el ejemplo. Aprendo construyendo: cada proyecto es una excusa para entender algo nuevo a fondo.",
+    "Soy estudiante de Ingeniería en Inteligencia Artificial en la Universidad Iberoamericana. Tengo 19 años, soy mexicano y soy buen líder. Me gusta entender cómo funcionan las cosas, y por eso me inclino por la ingeniería. Soy sociable, trabajo bien en equipo y me gusta dar el ejemplo. Aprendo construyendo, cada proyecto es una excusa para entender algo nuevo a fondo.",
   github: "https://github.com/natmf007-crypto",
   email: "natmf007@gmail.com", // Déjalo vacío para ocultar el botón de correo.
   linkedin: "", // ej. "https://www.linkedin.com/in/tu-perfil". Vacío = se oculta.
